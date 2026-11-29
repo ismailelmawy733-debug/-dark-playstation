@@ -792,4 +792,132 @@ button:not(.nav-item):not(.primary-button) {
   }
 }
 
+/* DARK CAFE - ADMIN DASHBOARD DESIGN */
+
+#adminPage {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+#adminPage h1,
+#adminPage h2 {
+  color: #fff;
+}
+
+#adminPage .content-card {
+  background: linear-gradient(145deg, #111d30, #080e19);
+  border: 1px solid #263c59;
+  border-radius: 18px;
+  padding: 22px;
+  margin-bottom: 18px;
+  box-shadow: 0 10px 25px rgba(0,0,0,.2);
+}
+
+#adminPage .section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #26364d;
+}
+
+#adminPage .section-heading h2 {
+  font-size: 19px;
+  margin-bottom: 6px;
+}
+
+#adminPage .section-heading p {
+  color: #8195b2;
+  font-size: 12px;
+}
+
+#adminPage .section-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: rgba(22,140,255,.13);
+  color: #42aaff;
+  font-size: 20px;
+}
+
+#adminPage input,
+#adminPage select {
+  background: #091525;
+  border: 1px solid #29415f;
+  color: #fff;
+  border-radius: 10px;
+  padding: 12px;
+  outline: none;
+  max-width: 100%;
+}
+
+#adminPage input:focus,
+#adminPage select:focus {
+  border-color: #168cff;
+  box-shadow: 0 0 0 3px rgba(22,140,255,.12);
+}
+
+#adminPage button {
+  background: #126fc0;
+  color: #fff;
+  border: 1px solid #2789dc;
+  border-radius: 10px;
+  padding: 11px 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+#adminPage button:hover {
+  background: #168cff;
+  transform: translateY(-1px);
+}
+
+#adminPage .report-item {
+  background: rgba(255,255,255,.035);
+  border: 1px solid rgba(255,255,255,.06);
+  border-radius: 12px;
+  padding: 13px;
+  margin: 9px 0;
+}
+
+#adminPage .report-item p {
+  color: #e8f1ff;
+}
+
+#adminPage .report-item small {
+  display: block;
+  color: #8295b1;
+  margin-top: 6px;
+}
+
+#adminPage > * {
+  min-width: 0;
+}
+
+@media (max-width: 600px) {
+  #adminPage .content-card {
+    padding: 15px;
+  }
+
+  #adminPage .section-heading h2 {
+    font-size: 17px;
+  }
+
+  #adminPage input,
+  #adminPage select {
+    width: 100%;
+  }
+
+  #adminPage button {
+    max-width: 100%;
+  }
+}
+
+
 
