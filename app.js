@@ -253,4 +253,69 @@ render = function() {
   originalRenderWithHistory();
   renderHistory();
 };
+function renderReports() {
+  const today = new Date().toDateString();
 
+  let singleRevenue = 0;
+  let doubleRevenue = 0;
+
+  sessions
+    .filter(session =>
+      session.finishedAt &&
+      new Date(session.finishedAt).toDateString() === today
+    )
+    .forEach(session => {
+      const device = devices.find(d => d.id === session.deviceId);
+      if (!device) return;
+
+      session.periods.forEach(period => {
+        const end = period.endedAt || session.finishedAt;
+        const hours = Math.max(0, end - period.startedAt) / 3600000;
+
+        const price = period.type === "single"
+          ? device.singlePrice
+          : device.doublePrice;
+
+        if (period.type === "single") {
+          singleRevenue += hours * price;
+        } else {
+          doubleRevenue += hours * price;
+        }
+      });
+    });
+
+  const withdrawalsToday = withdrawals
+    .filter(item =>
+      new Date(item.date).toDateString() === today
+    )
+    .reduce((sum, item) => sum + Number(item.amount), 0);
+
+  const drinkRevenue = 0;
+  const totalRevenue = singleRevenue + doubleRevenue + drinkRevenue;
+  const netRevenue = totalRevenue - withdrawalsToday;
+
+  document.getElementById("singleRevenue").textContent =
+    "إيراد الفردي: " + singleRevenue.toFixed(2) + " ج.م";
+
+  document.getElementById("doubleRevenue").textContent =
+    "إيراد الزوجي: " + doubleRevenue.toFixed(2) + " ج.م";
+
+  document.getElementById("drinkRevenue").textContent =
+    "إيراد المشروبات: " + drinkRevenue.toFixed(2) + " ج.م";
+
+  document.getElementById("totalRevenue").textContent =
+    "إجمالي الإيرادات: " + totalRevenue.toFixed(2) + " ج.م";
+
+  document.getElementById("reportWithdrawals").textContent =
+    "المسحوبات: " + withdrawalsToday.toFixed(2) + " ج.م";
+
+  document.getElementById("netRevenue").textContent =
+    "صافي المتبقي: " + netRevenue.toFixed(2) + " ج.م";
+}
+
+const previousRenderWithReports = render;
+
+render = function() {
+  previousRenderWithReports();
+  renderReports();
+};
