@@ -602,7 +602,75 @@ function renderMonthlyReport() {
 // عرض الأجهزة
 // =====================================
 
+// الطلبات السريعة
+function renderQuickOrders() {
+  const roomSelect = document.getElementById("quickRoomSelect");
+  const drinkList = document.getElementById("quickDrinkList");
 
+  if (!roomSelect || !drinkList) return;
+roomSelect.onchange = renderQuickOrders;
+  const oldValue = roomSelect.value;
+
+  roomSelect.innerHTML =
+    '<option value="">اختار الروم</option>' +
+    devices.map(device =>
+      `<option value="${device.id}">${escapeHTML(device.name)}</option>`
+    ).join("");
+
+  if (devices.some(d => String(d.id) === oldValue)) {
+    roomSelect.value = oldValue;
+  }
+
+  if (!roomSelect.value) {
+    drinkList.innerHTML = "<p>اختار الروم الأول لعرض المشروبات</p>";
+    return;
+  }
+
+  if (!drinks.length) {
+    drinkList.innerHTML = "<p>مفيش مشروبات مضافة في القائمة</p>";
+    return;
+  }
+
+  drinkList.innerHTML = drinks.map((drink, index) => `
+    <div class="quick-drink-item">
+      <div>
+        <strong>${escapeHTML(drink.name)}</strong>
+        <small>${Number(drink.price).toFixed(2)} ج.م</small>
+      </div>
+      <button onclick="addQuickRoomDrink(${Number(roomSelect.value)}, ${index})">＋</button>
+    </div>
+  `).join("");
+}
+
+function addQuickRoomDrink(deviceId, drinkIndex) {
+  const device = devices.find(d => d.id === deviceId);
+  const drink = drinks[drinkIndex];
+
+  if (!device || !drink) return;
+
+  const activeSession = getActiveSession(deviceId);
+
+  if (!activeSession) {
+    alert("ابدأ جلسة الروم الأول عشان المشروب يتحسب على الفاتورة");
+    return;
+  }
+
+  drinkSales.push({
+    id: Date.now(),
+    type: "room",
+    deviceId,
+    deviceName: device.name,
+    sessionId: activeSession.id,
+    name: drink.name,
+    quantity: 1,
+    unitPrice: Number(drink.price),
+    total: Number(drink.price),
+    date: new Date().toISOString()
+  });
+
+  saveData();
+  render();
+}
 function renderDevices() {
   const container = document.getElementById("devices");
   if (!container) return;
@@ -852,6 +920,7 @@ function renderDashboardActivity() {
 }
 function render() {
   renderDevices();
+  renderQuickOrders();
   renderDrinkManagement();
   renderLoungeSales();
   renderHistory();
