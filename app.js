@@ -777,8 +777,29 @@ function render() {
   renderLoungeSales();
   renderHistory();
   renderReports();
+
+  document.getElementById("dashDevices").textContent = devices.length;
+
+  document.getElementById("dashSessions").textContent =
+    sessions.filter(s => !s.finishedAt).length;
+
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  const todayRevenue = sessions
+    .filter(s => s.finishedAt && s.finishedAt >= today.getTime())
+    .reduce((sum, s) =>
+      sum + calculateSessionGame(s) + getRoomDrinkTotal(s.id), 0
+    );
+
+  document.getElementById("dashRevenue").textContent =
+    todayRevenue.toFixed(2) + " ج.م";
 }
 
+saveData();
+render();
+
+setInterval(render, 1000);
 saveData();
 render();
 
