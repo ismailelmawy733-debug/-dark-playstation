@@ -770,14 +770,42 @@ function renderHistory() {
 // =====================================
 // تشغيل وتحديث النظام
 // =====================================
+function renderDashboardActivity() {
+  const container = document.getElementById("dashboardActivity");
+  if (!container) return;
 
+  const activities = [
+    ...drinkSales.map(sale => ({
+      date: new Date(sale.date).getTime(),
+      text: `طلب ${sale.name} × ${sale.quantity} - ${sale.total.toFixed(2)} ج.م`
+    })),
+
+    ...sessions.filter(s => s.finishedAt).map(session => {
+      const device = devices.find(d => d.id === session.deviceId);
+
+      return {
+        date: session.finishedAt,
+        text: `انتهاء جلسة ${device ? device.name : "جهاز"}`
+      };
+    })
+  ].sort((a, b) => b.date - a.date).slice(0, 5);
+
+  container.innerHTML = activities.length
+    ? activities.map(item => `
+        <div class="report-item">
+          <p>${escapeHTML(item.text)}</p>
+          <small>${new Date(item.date).toLocaleString("ar-EG")}</small>
+        </div>
+      `).join("")
+    : "<p>لا توجد نشاطات حتى الآن</p>";
+}
 function render() {
   renderDevices();
   renderDrinkManagement();
   renderLoungeSales();
   renderHistory();
   renderReports();
-
+renderDashboardActivity();
   document.getElementById("dashDevices").textContent = devices.length;
 
   document.getElementById("dashSessions").textContent =
