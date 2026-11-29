@@ -1,0 +1,11 @@
+{
+  "name": "DARK CAFE",
+  "short_name": "DARK CAFE",
+  "description": "DARK CAFE Management System",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#080d18",
+  "theme_color": "#080d18",
+  "orientation": "portrait"
+}
