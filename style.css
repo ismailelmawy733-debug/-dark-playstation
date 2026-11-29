@@ -1173,3 +1173,42 @@ button:not(.nav-item):not(.primary-button) {
     height: 34px;
   }
 }
+/* QUICK ROOM BUTTONS */
+
+.quick-room-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 15px;
+  margin-bottom: 18px;
+}
+
+.quick-room-button {
+  padding: 12px 20px;
+  border: 1px solid #294563;
+  border-radius: 10px;
+  background: #142741;
+  color: #fff;
+  cursor: pointer;
+}
+
+.quick-room-button.active {
+  background: #087bd5;
+  border-color: #35aaff;
+  box-shadow: 0 0 12px #087bd566;
+}
+
+.quick-drink-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.quick-drink-item .minus-button {
+  background: #8b2635;
+  border-color: #d34b5d;
+}
+
+.quick-drink-item .minus-button:active {
+  transform: scale(.92);
+}
