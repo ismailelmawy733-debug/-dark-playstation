@@ -200,3 +200,57 @@ saveData();
 setInterval(() => {
   render();
 }, 1000);
+
+function renderHistory() {
+  const container = document.getElementById("sessionHistory");
+  if (!container) return;
+
+  const completed = sessions
+    .filter(session => session.finishedAt)
+    .slice()
+    .reverse();
+
+  if (completed.length === 0) {
+    container.innerHTML = "<p>لا توجد جلسات سابقة حتى الآن</p>";
+    return;
+  }
+
+  container.innerHTML = completed.map(session => {
+    const device = devices.find(d => d.id === session.deviceId);
+    const deviceName = device ? device.name : "جهاز محذوف";
+
+    const periods = session.periods.map(period => {
+      const end = period.endedAt || session.finishedAt;
+      const seconds = Math.floor((end - period.startedAt) / 1000);
+      const hours = Math.floor(seconds / 3600);
+      const minutes = Math.floor((seconds % 3600) / 60);
+      const secs = seconds % 60;
+
+      return `
+        <p>
+          ${period.type === "single" ? "فردي" : "زوجي"}:
+          ${hours} ساعة و${minutes} دقيقة و${secs} ثانية
+        </p>
+      `;
+    }).join("");
+
+    const total = calculateSession(session).toFixed(2);
+
+    return `
+      <div class="device">
+        <h3>${deviceName}</h3>
+        <p>تاريخ الجلسة: ${new Date(session.startedAt).toLocaleString("ar-EG")}</p>
+        ${periods}
+        <p class="price">الإجمالي: ${total} ج.م</p>
+      </div>
+    `;
+  }).join("");
+}
+
+const originalRenderWithHistory = render;
+
+render = function() {
+  originalRenderWithHistory();
+  renderHistory();
+};
+
