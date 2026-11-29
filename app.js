@@ -601,57 +601,96 @@ function renderMonthlyReport() {
 // =====================================
 // عرض الأجهزة
 // =====================================
-
 // الطلبات السريعة
+// الطلبات السريعة
+let quickSelectedRoomId = null;
+
 function renderQuickOrders() {
-  const roomSelect = document.getElementById("quickRoomSelect");
   const drinkList = document.getElementById("quickDrinkList");
+  const oldSelect = document.getElementById("quickRoomSelect");
 
-  if (!roomSelect || !drinkList) return;
-roomSelect.onchange = renderQuickOrders;
-  const oldValue = roomSelect.value;
+  if (!drinkList) return;
 
-  roomSelect.innerHTML =
-    '<option value="">اختار الروم</option>' +
-    devices.map(device =>
-      `<option value="${device.id}">${escapeHTML(device.name)}</option>`
-    ).join("");
+  let roomButtons = document.getElementById("quickRoomButtons");
 
-  if (devices.some(d => String(d.id) === oldValue)) {
-    roomSelect.value = oldValue;
+  if (!roomButtons && oldSelect) {
+    roomButtons = document.createElement("div");
+    roomButtons.id = "quickRoomButtons";
+    roomButtons.className = "quick-room-buttons";
+    oldSelect.replaceWith(roomButtons);
   }
 
-  if (!roomSelect.value) {
-    drinkList.innerHTML = "<p>اختار الروم الأول لعرض المشروبات</p>";
+  if (!roomButtons) return;
+
+  if (!devices.some(d => d.id === quickSelectedRoomId)) {
+    quickSelectedRoomId = null;
+  }
+
+  roomButtons.innerHTML = devices.map(device => `
+    <button
+      class="quick-room-button ${quickSelectedRoomId === device.id ? "active" : ""}"
+      onclick="selectQuickRoom(${device.id})">
+      ${escapeHTML(device.name)}
+    </button>
+  `).join("");
+
+  if (quickSelectedRoomId === null) {
+    drinkList.innerHTML = "<p>اختار الروم الأول</p>";
+    return;
+  }
+
+  const session = getActiveSession(quickSelectedRoomId);
+
+  if (!session) {
+    drinkList.innerHTML = "<p>ابدأ جلسة الروم الأول</p>";
     return;
   }
 
   if (!drinks.length) {
-    drinkList.innerHTML = "<p>مفيش مشروبات مضافة في القائمة</p>";
+    drinkList.innerHTML = "<p>مفيش مشروبات مضافة</p>";
     return;
   }
 
-  drinkList.innerHTML = drinks.map((drink, index) => `
-    <div class="quick-drink-item">
-      <div>
-        <strong>${escapeHTML(drink.name)}</strong>
-        <small>${Number(drink.price).toFixed(2)} ج.م</small>
+  drinkList.innerHTML = drinks.map((drink, index) => {
+    const quantity = drinkSales
+      .filter(s =>
+        s.type === "room" &&
+        s.deviceId === quickSelectedRoomId &&
+        s.sessionId === session.id &&
+        s.name === drink.name
+      )
+      .reduce((sum, s) => sum + Number(s.quantity || 1), 0);
+
+    return `
+      <div class="quick-drink-item">
+        <div>
+          <strong>${escapeHTML(drink.name)}</strong>
+          <small>${Number(drink.price).toFixed(2)} ج.م</small>
+          <small>الكمية: ${quantity}</small>
+        </div>
+        <div class="quick-drink-actions">
+          <button class="minus-button" onclick="removeQuickRoomDrink(${quickSelectedRoomId}, ${index})">−</button>
+          <button onclick="addQuickRoomDrink(${quickSelectedRoomId}, ${index})">＋</button>
+        </div>
       </div>
-      <button onclick="addQuickRoomDrink(${Number(roomSelect.value)}, ${index})">＋</button>
-    </div>
-  `).join("");
+    `;
+  }).join("");
+}
+
+function selectQuickRoom(deviceId) {
+  quickSelectedRoomId = deviceId;
+  renderQuickOrders();
 }
 
 function addQuickRoomDrink(deviceId, drinkIndex) {
   const device = devices.find(d => d.id === deviceId);
   const drink = drinks[drinkIndex];
+  const session = getActiveSession(deviceId);
 
   if (!device || !drink) return;
 
-  const activeSession = getActiveSession(deviceId);
-
-  if (!activeSession) {
-    alert("ابدأ جلسة الروم الأول عشان المشروب يتحسب على الفاتورة");
+  if (!session) {
+    alert("ابدأ جلسة الروم الأول");
     return;
   }
 
@@ -660,13 +699,41 @@ function addQuickRoomDrink(deviceId, drinkIndex) {
     type: "room",
     deviceId,
     deviceName: device.name,
-    sessionId: activeSession.id,
+    sessionId: session.id,
     name: drink.name,
     quantity: 1,
     unitPrice: Number(drink.price),
     total: Number(drink.price),
     date: new Date().toISOString()
   });
+
+  saveData();
+  render();
+}
+
+function removeQuickRoomDrink(deviceId, drinkIndex) {
+  const drink = drinks[drinkIndex];
+  const session = getActiveSession(deviceId);
+
+  if (!drink || !session) return;
+
+  const saleIndex = drinkSales.findLastIndex(s =>
+    s.type === "room" &&
+    s.deviceId === deviceId &&
+    s.sessionId === session.id &&
+    s.name === drink.name
+  );
+
+  if (saleIndex === -1) return;
+
+  const sale = drinkSales[saleIndex];
+
+  if (Number(sale.quantity || 1) > 1) {
+    sale.quantity--;
+    sale.total = sale.quantity * Number(sale.unitPrice);
+  } else {
+    drinkSales.splice(saleIndex, 1);
+  }
 
   saveData();
   render();
