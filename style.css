@@ -604,3 +604,192 @@ button:not(.nav-item):not(.primary-button) {
     grid-template-columns: 1fr;
   }
 }
+
+/* DARK CAFE - ROOM CARDS DESIGN */
+
+.device {
+  background: linear-gradient(145deg, #111d30, #080e19);
+  border: 1px solid #263c59;
+  border-radius: 20px;
+  padding: 22px;
+  min-width: 0;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 10px 30px rgba(0,0,0,.25);
+  transition: .25s ease;
+}
+
+.device:hover {
+  transform: translateY(-4px);
+  border-color: #168cff;
+  box-shadow: 0 12px 35px rgba(0,120,255,.15);
+}
+
+.device-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.device-top small {
+  color: #7188a8;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.device-top h3 {
+  color: #fff;
+  font-size: 21px;
+  margin: 7px 0 0;
+}
+
+.device-status {
+  padding: 7px 12px;
+  border-radius: 30px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.device-status.available {
+  color: #35df9a;
+  background: rgba(53,223,154,.12);
+}
+
+.device-status.busy {
+  color: #ffb45c;
+  background: rgba(255,180,92,.12);
+}
+
+.device-prices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.device-prices div,
+.device-info {
+  background: rgba(255,255,255,.035);
+  border: 1px solid rgba(255,255,255,.06);
+  border-radius: 12px;
+  padding: 13px;
+}
+
+.device-prices small,
+.device-timer small,
+.device-total small {
+  display: block;
+  color: #8295b1;
+  font-size: 12px;
+  margin-bottom: 7px;
+}
+
+.device-prices strong {
+  color: #fff;
+  font-size: 17px;
+}
+
+.device-timer {
+  background: rgba(20,137,255,.09);
+  border: 1px solid rgba(20,137,255,.2);
+  border-radius: 14px;
+  padding: 17px;
+  margin-bottom: 12px;
+}
+
+.device-timer strong {
+  color: #35a5ff;
+  font-size: 29px;
+  direction: ltr;
+  display: block;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.device-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 9px;
+}
+
+.device-info p {
+  color: #8ea1bc;
+  margin: 0;
+  font-size: 13px;
+}
+
+.device-info strong {
+  color: #fff;
+}
+
+.device-drinks {
+  background: rgba(255,255,255,.025);
+  border-radius: 12px;
+  padding: 12px;
+  margin: 12px 0;
+}
+
+.device-drinks p {
+  color: #c3d2e7;
+  font-size: 13px;
+  margin: 5px 0;
+}
+
+.device-total {
+  background: linear-gradient(100deg, rgba(0,132,255,.17), rgba(0,132,255,.04));
+  border: 1px solid rgba(0,132,255,.25);
+  border-radius: 14px;
+  padding: 16px;
+  margin: 15px 0;
+}
+
+.device-total strong {
+  color: #39a9ff;
+  font-size: 25px;
+}
+
+.device-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin-top: 17px;
+}
+
+.device-actions button {
+  border: 1px solid #29476b;
+  background: #142943;
+  color: white;
+  border-radius: 10px;
+  padding: 12px 8px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.device-actions button:hover {
+  background: #087de0;
+  border-color: #168cff;
+}
+
+.device-actions button:last-child {
+  background: #9b303b;
+  border-color: #b94350;
+}
+
+.device-actions button:last-child:hover {
+  background: #c63848;
+}
+
+@media (max-width: 600px) {
+  .device {
+    padding: 16px;
+  }
+
+  .device-actions {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+
