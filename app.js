@@ -746,6 +746,9 @@ function renderDevices() {
     const session = getActiveSession(device.id);
 
     if (!session) {
+      const lastSession = sessions
+  .filter(s => s.deviceId === device.id && s.finishedAt && s.finalTotal !== undefined)
+  .sort((a, b) => new Date(b.finishedAt) - new Date(a.finishedAt))[0];
       return `
         <div class="device device-available">
           <div class="device-top">
@@ -766,7 +769,12 @@ function renderDevices() {
               <strong>${device.doublePrice} ج.م</strong>
             </div>
           </div>
-
+${lastSession ? `
+  <div class="device-final-total">
+    <strong>آخر حساب للجلسة</strong>
+    <h3>${Number(lastSession.finalTotal).toFixed(2)} ج.م</h3>
+  </div>
+` : ""}
           <div class="device-actions">
             <button onclick="startSession(${device.id}, 'single')">بدء فردي</button>
             <button onclick="startSession(${device.id}, 'double')">بدء زوجي</button>
