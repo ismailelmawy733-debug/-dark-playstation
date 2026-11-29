@@ -107,7 +107,35 @@ function addNewDevice() {
   saveData();
   render();
 }
+function editRoomPrices(deviceId) {
+  const device = devices.find(d => d.id === deviceId);
+  if (!device) return;
 
+  const single = prompt("سعر الفردي الجديد:", device.singlePrice);
+  if (single === null) return;
+
+  const double = prompt("سعر الزوجي الجديد:", device.doublePrice);
+  if (double === null) return;
+
+  const singlePrice = Number(single);
+  const doublePrice = Number(double);
+
+  if (
+    !Number.isFinite(singlePrice) || singlePrice <= 0 ||
+    !Number.isFinite(doublePrice) || doublePrice <= 0
+  ) {
+    alert("من فضلك أدخل أسعار صحيحة أكبر من صفر");
+    return;
+  }
+
+  device.singlePrice = singlePrice;
+  device.doublePrice = doublePrice;
+
+  saveData();
+  render();
+
+  alert("تم تعديل أسعار الروم بنجاح");
+}
 function startSession(deviceId, type = "single") {
   if (getActiveSession(deviceId)) {
     alert("الجهاز عليه جلسة شغالة بالفعل");
@@ -779,6 +807,7 @@ ${lastSession ? `
             <button onclick="startSession(${device.id}, 'single')">بدء فردي</button>
             <button onclick="startSession(${device.id}, 'double')">بدء زوجي</button>
             <button onclick="addRoomDrink(${device.id})">＋ مشروب</button>
+            <button onclick="editRoomPrices(${device.id})">تعديل الأسعار</button>
           </div>
         </div>
       `;
