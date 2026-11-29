@@ -392,19 +392,29 @@ button:not(.nav-item):not(.primary-button) {
 }
 
 .device {
-  background: linear-gradient(145deg, #14233a, #0d1727);
-  border: 1px solid #263a56;
-  border-radius: 16px;
-  padding: 18px;
+  background: linear-gradient(145deg, #111e32, #080f1c);
+  border: 1px solid #263d5c;
+  border-radius: 18px;
+  padding: 22px;
   min-width: 0;
   overflow: hidden;
+  position: relative;
+  transition: 0.25s ease;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+}
+
+.device:hover {
+  border-color: #168cff;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(0, 120, 255, 0.12);
 }
 
 .device h3,
 .device h2 {
-  color: white;
-  font-size: 17px;
-  margin-bottom: 12px;
+  color: #ffffff;
+  font-size: 19px;
+  font-weight: 700;
+  margin-bottom: 16px;
 }
 
 .device p {
