@@ -25,7 +25,25 @@
 </head>
 
 <body>
+<div id="loginScreen" style="position:fixed;inset:0;background:#080d18;z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;">
 
+  <div style="background:#111b2e;padding:30px;border-radius:18px;width:100%;max-width:350px;text-align:center;color:white;">
+
+    <h2>DARK CAFE</h2>
+
+    <p>تسجيل الدخول</p>
+
+    <input id="loginUser" placeholder="اسم المستخدم" style="width:100%;padding:13px;margin:8px 0;box-sizing:border-box;">
+
+    <input id="loginPass" type="password" placeholder="كلمة المرور" style="width:100%;padding:13px;margin:8px 0;box-sizing:border-box;">
+
+    <button onclick="login()" style="width:100%;padding:13px;background:#1685ff;color:white;border:0;border-radius:8px;">دخول</button>
+
+    <p id="loginError" style="color:#ff5555;"></p>
+
+  </div>
+
+</div>
 <div class="app-layout">
 
   <aside class="sidebar">
@@ -601,7 +619,27 @@ function showPage(pageId) {
 }
 
 </script>
+<script>
 
+function login() {
+
+  const user = document.getElementById('loginUser').value;
+
+  const pass = document.getElementById('loginPass').value;
+
+  if (user === 'darkcafe' && pass === 'DARK123123') {
+
+    document.getElementById('loginScreen').style.display = 'none';
+
+  } else {
+
+    document.getElementById('loginError').textContent = 'اسم المستخدم أو كلمة المرور غير صحيحة';
+
+  }
+
+}
+
+</script>
 </body>
 
 </html>
