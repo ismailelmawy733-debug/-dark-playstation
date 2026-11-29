@@ -10,115 +10,171 @@
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+  <meta name="theme-color" content="#101114">
+
   <title>DARK CAFE</title>
 
-  <style>
-
-    * { box-sizing: border-box; }
-
-    body {
-
-      margin: 0;
-
-      background: #101114;
-
-      color: white;
-
-      font-family: Arial, sans-serif;
-
-      padding: 20px;
-
-    }
-
-    header {
-
-      text-align: center;
-
-      padding: 25px 10px;
-
-    }
-
-    header h1 {
-
-      color: #d7a85b;
-
-      font-size: 32px;
-
-    }
-
-    .card {
-
-      background: #1c1e23;
-
-      border: 1px solid #33363d;
-
-      border-radius: 14px;
-
-      padding: 18px;
-
-      margin: 15px 0;
-
-    }
-
-    button {
-
-      background: #d7a85b;
-
-      color: #111;
-
-      border: 0;
-
-      border-radius: 9px;
-
-      padding: 12px 20px;
-
-      font-weight: bold;
-
-      cursor: pointer;
-
-    }
-
-  </style>
+  <link rel="stylesheet" href="style.css">
 
 </head>
 
 <body>
 
-  <header>
+<header>
 
-    <h1>DARK CAFE</h1>
+  <h1>DARK CAFE</h1>
 
-    <p>إدارة المقهى بطريقة احترافية</p>
+  <p>نظام إدارة المقهى</p>
 
-  </header>
+</header>
 
-  <div class="card">
+<main id="app">
+
+  <section class="card">
 
     <h2>أجهزة المقهى</h2>
 
-    <p>نظام إدارة الأجهزة والجلسات</p>
+    <div id="devices" class="grid"></div>
 
-    <button onclick="alert('قريباً: إدارة الأجهزة')">عرض الأجهزة</button>
+  </section>
 
-  </div>
+  <section class="card">
 
-  <div class="card">
+    <h2>إضافة جهاز جديد</h2>
 
-    <h2>المشروبات والطلبات</h2>
+    <input id="deviceName" placeholder="اسم الجهاز">
 
-    <p>إدارة قائمة المشروبات وطلبات الزبائن</p>
+    <input id="singlePrice" type="number" placeholder="سعر الفردي">
 
-    <button onclick="alert('قريباً: قائمة المشروبات')">عرض القائمة</button>
+    <input id="doublePrice" type="number" placeholder="سعر الزوجي">
 
-  </div>
+    <button onclick="addNewDevice()">إضافة الجهاز</button>
 
-  <div class="card">
+  </section>
 
-    <h2>الإيرادات والمسحوبات</h2>
+  <section class="card">
 
-    <p>متابعة إيراد اليوم والمصروفات</p>
+    <h2>المسحوبات اليومية</h2>
 
-  </div>
+    <input id="withdrawAmount" type="number" placeholder="المبلغ">
+
+    <input id="withdrawReason" placeholder="سبب السحب">
+
+    <button onclick="saveWithdrawal()">تسجيل المسحوب</button>
+
+    <p id="withdrawTotal">إجمالي المسحوبات: 0 جنيه</p>
+
+  </section>
+
+  <section class="card">
+
+    <h2>قائمة المشروبات</h2>
+
+    <div id="drinks"></div>
+
+  </section>
+
+</main>
+
+<script src="app.js"></script>
+
+<script>
+
+function addNewDevice() {
+
+  const name = document.getElementById("deviceName").value.trim();
+
+  const single = Number(document.getElementById("singlePrice").value);
+
+  const double = Number(document.getElementById("doublePrice").value);
+
+  if (!name || single <= 0 || double <= 0) {
+
+    alert("أدخل البيانات بشكل صحيح");
+
+    return;
+
+  }
+
+  addDevice(name, single, double);
+
+  document.getElementById("deviceName").value = "";
+
+  document.getElementById("singlePrice").value = "";
+
+  document.getElementById("doublePrice").value = "";
+
+  render();
+
+}
+
+function saveWithdrawal() {
+
+  const amount = Number(document.getElementById("withdrawAmount").value);
+
+  const reason = document.getElementById("withdrawReason").value.trim();
+
+  if (amount <= 0) {
+
+    alert("أدخل مبلغ صحيح");
+
+    return;
+
+  }
+
+  addWithdrawal(amount, reason);
+
+  document.getElementById("withdrawAmount").value = "";
+
+  document.getElementById("withdrawReason").value = "";
+
+  render();
+
+}
+
+function render() {
+
+  document.getElementById("devices").innerHTML = devices.map(d =>
+
+    `<div class="device">
+
+      <h3>${d.name}</h3>
+
+      <p>الفردي: ${d.singlePrice} ج.م / ساعة</p>
+
+      <p>الزوجي: ${d.doublePrice} ج.م / ساعة</p>
+
+      <button onclick="beginDevice(${d.id})">بدء فردي</button>
+
+      <button onclick="beginDevice(${d.id}, 'double')">بدء زوجي</button>
+
+    </div>`
+
+  ).join("");
+
+  document.getElementById("drinks").innerHTML = drinks.map(d =>
+
+    `<p>${d.name} — ${d.price} ج.م</p>`
+
+  ).join("");
+
+  document.getElementById("withdrawTotal").textContent =
+
+    "إجمالي المسحوبات: " + getWithdrawalsTotal().toFixed(2) + " جنيه";
+
+}
+
+function beginDevice(id, type = "single") {
+
+  startSession(id, type);
+
+  alert("بدأت الجلسة");
+
+}
+
+render();
+
+</script>
 
 </body>
 
