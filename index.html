@@ -1,3 +1,5 @@
+
+
 <!DOCTYPE html>
 
 <html lang="ar" dir="rtl">
@@ -8,7 +10,7 @@
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <meta name="theme-color" content="#101114">
+  <meta name="theme-color" content="#080d18">
 
   <title>DARK CAFE</title>
 
@@ -18,151 +20,421 @@
 
 <body>
 
-<header>
+<div class="app-layout">
 
-  <h1>DARK CAFE</h1>
+  <aside class="sidebar">
 
-  <p>نظام إدارة الكافيه</p>
+    <div class="brand">
 
-</header>
+      <div class="brand-icon">♛</div>
 
-<nav class="card">
+      <div>
 
-  <button onclick="showPage('operationPage')">التشغيل</button>
+        <h2>DARK CAFE</h2>
 
-  <button onclick="showPage('adminPage')">صفحة الإدارة</button>
-
-</nav>
-
-<main>
-
-  <section id="operationPage">
-
-    <section class="card">
-
-      <h2>أجهزة ورومات الكافيه</h2>
-
-      <div id="devices" class="grid"></div>
-
-    </section>
-
-    <section class="card">
-
-      <h2>إضافة جهاز جديد</h2>
-
-      <input id="deviceName" placeholder="اسم الجهاز">
-
-      <input id="singlePrice" type="number" placeholder="سعر الفردي للساعة">
-
-      <input id="doublePrice" type="number" placeholder="سعر الزوجي للساعة">
-
-      <button onclick="addNewDevice()">إضافة الجهاز</button>
-
-    </section>
-
-    <section class="card">
-
-      <h2>طلبات الصالة</h2>
-
-      <p>طلبات المشروبات للزبائن خارج الرومات</p>
-
-      <select id="loungeDrinkSelect">
-
-        <option value="">اختار المشروب</option>
-
-      </select>
-
-      <input id="loungeDrinkQuantity" type="number" min="1" value="1" placeholder="الكمية">
-
-      <button onclick="sellLoungeDrink()">تسجيل طلب الصالة</button>
-
-      <div id="loungeSales"></div>
-
-    </section>
-
-  </section>
-
-  <section id="adminPage" hidden>
-
-    <section class="card">
-
-      <h2>صفحة الإدارة</h2>
-
-      <h3>التقرير اليومي</h3>
-
-      <p id="singleRevenue">إيراد الفردي: 0.00 ج.م</p>
-
-      <p id="doubleRevenue">إيراد الزوجي: 0.00 ج.م</p>
-
-      <p id="roomDrinkRevenue">مشروبات الرومات: 0.00 ج.م</p>
-
-      <p id="loungeRevenue">مشروبات الصالة: 0.00 ج.م</p>
-
-      <p id="drinkRevenue">إجمالي المشروبات: 0.00 ج.م</p>
-
-      <p id="totalRevenue">إجمالي الإيرادات: 0.00 ج.م</p>
-
-      <p id="reportWithdrawals">المسحوبات: 0.00 ج.م</p>
-
-      <h3 id="netRevenue">صافي المتبقي: 0.00 ج.م</h3>
-
-    </section>
-
-    <section class="card">
-
-      <h2>التقرير الشهري</h2>
-
-      <input id="reportMonth" type="month">
-
-      <button onclick="renderMonthlyReport()">عرض التقرير</button>
-
-      <div id="monthlyReport">
-
-        <p>اختار الشهر لعرض التقرير</p>
+        <span>GAMING LOUNGE</span>
 
       </div>
 
+    </div>
+
+    <div class="sidebar-label">القائمة الرئيسية</div>
+
+    <nav class="side-nav">
+
+      <button class="nav-item active" onclick="showPage('operationPage')">
+
+        <span class="nav-icon">▦</span>
+
+        التشغيل والرومات
+
+      </button>
+
+      <button class="nav-item" onclick="showPage('adminPage')">
+
+        <span class="nav-icon">◈</span>
+
+        لوحة الإدارة
+
+      </button>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+
+      <div class="system-status">
+
+        <span class="status-dot"></span>
+
+        النظام يعمل
+
+      </div>
+
+      <p>DARK CAFE SYSTEM</p>
+
+      <small>Management Dashboard</small>
+
+    </div>
+
+  </aside>
+
+  <main class="main-content">
+
+    <header class="topbar">
+
+      <div>
+
+        <h1>مرحباً بك في DARK CAFE</h1>
+
+        <p>إدارة وتشغيل الكافيه من مكان واحد</p>
+
+      </div>
+
+      <div class="admin-profile">
+
+        <div class="profile-icon">♛</div>
+
+        <div>
+
+          <strong>الإدارة</strong>
+
+          <small>مدير النظام</small>
+
+        </div>
+
+      </div>
+
+    </header>
+
+    <section id="operationPage">
+
+      <div class="page-heading">
+
+        <div>
+
+          <h2>التشغيل والرومات</h2>
+
+          <p>تابع الأجهزة والجلسات وطلبات العملاء</p>
+
+        </div>
+
+        <span class="live-badge">
+
+          <span class="status-dot"></span>
+
+          تشغيل مباشر
+
+        </span>
+
+      </div>
+
+      <section class="dashboard-stats">
+
+        <div class="stat-card">
+
+          <span class="stat-icon blue">▣</span>
+
+          <div>
+
+            <small>إدارة الأجهزة</small>
+
+            <h3>الرومات</h3>
+
+          </div>
+
+        </div>
+
+        <div class="stat-card">
+
+          <span class="stat-icon green">◷</span>
+
+          <div>
+
+            <small>متابعة الوقت</small>
+
+            <h3>الجلسات</h3>
+
+          </div>
+
+        </div>
+
+        <div class="stat-card">
+
+          <span class="stat-icon orange">☕</span>
+
+          <div>
+
+            <small>طلبات العملاء</small>
+
+            <h3>المشروبات</h3>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <section class="content-card">
+
+        <div class="section-heading">
+
+          <div>
+
+            <h2>أجهزة ورومات الكافيه</h2>
+
+            <p>إدارة جميع الأجهزة والجلسات الحالية</p>
+
+          </div>
+
+          <span class="section-icon">▦</span>
+
+        </div>
+
+        <div id="devices" class="grid"></div>
+
+      </section>
+
+      <section class="content-card">
+
+        <div class="section-heading">
+
+          <div>
+
+            <h2>إضافة جهاز جديد</h2>
+
+            <p>أضف جهازاً وحدد أسعار التشغيل</p>
+
+          </div>
+
+          <span class="section-icon">＋</span>
+
+        </div>
+
+        <div class="form-grid">
+
+          <input id="deviceName" placeholder="اسم الجهاز">
+
+          <input id="singlePrice" type="number" placeholder="سعر الفردي للساعة">
+
+          <input id="doublePrice" type="number" placeholder="سعر الزوجي للساعة">
+
+        </div>
+
+        <button class="primary-button" onclick="addNewDevice()">＋ إضافة الجهاز</button>
+
+      </section>
+
+      <section class="content-card">
+
+        <div class="section-heading">
+
+          <div>
+
+            <h2>طلبات الصالة</h2>
+
+            <p>تسجيل مشروبات العملاء خارج الرومات</p>
+
+          </div>
+
+          <span class="section-icon">☕</span>
+
+        </div>
+
+        <div class="form-grid">
+
+          <select id="loungeDrinkSelect">
+
+            <option value="">اختار المشروب</option>
+
+          </select>
+
+          <input id="loungeDrinkQuantity" type="number" min="1" value="1" placeholder="الكمية">
+
+        </div>
+
+        <button class="primary-button" onclick="sellLoungeDrink()">تسجيل طلب الصالة</button>
+
+        <div id="loungeSales"></div>
+
+      </section>
+
     </section>
 
-    <section class="card">
+    <section id="adminPage" hidden>
 
-      <h2>إدارة المشروبات</h2>
+      <div class="page-heading">
 
-      <input id="newDrinkName" placeholder="اسم المشروب">
+        <div>
 
-      <input id="newDrinkPrice" type="number" placeholder="السعر">
+          <h2>لوحة الإدارة</h2>
 
-      <button onclick="addNewDrink()">إضافة مشروب</button>
+          <p>متابعة الإيرادات والمصروفات وإدارة الكافيه</p>
 
-      <div id="drinkManagement"></div>
+        </div>
+
+        <span class="live-badge">لوحة التحكم</span>
+
+      </div>
+
+      <section class="content-card">
+
+        <div class="section-heading">
+
+          <div>
+
+            <h2>التقرير اليومي</h2>
+
+            <p>ملخص حركة الإيرادات اليوم</p>
+
+          </div>
+
+          <span class="section-icon">▤</span>
+
+        </div>
+
+        <div class="report-grid">
+
+          <div class="report-item"><p id="singleRevenue">إيراد الفردي: 0.00 ج.م</p></div>
+
+          <div class="report-item"><p id="doubleRevenue">إيراد الزوجي: 0.00 ج.م</p></div>
+
+          <div class="report-item"><p id="roomDrinkRevenue">مشروبات الرومات: 0.00 ج.م</p></div>
+
+          <div class="report-item"><p id="loungeRevenue">مشروبات الصالة: 0.00 ج.م</p></div>
+
+          <div class="report-item"><p id="drinkRevenue">إجمالي المشروبات: 0.00 ج.م</p></div>
+
+          <div class="report-item highlight"><p id="totalRevenue">إجمالي الإيرادات: 0.00 ج.م</p></div>
+
+          <div class="report-item"><p id="reportWithdrawals">المسحوبات: 0.00 ج.م</p></div>
+
+          <div class="report-item net"><h3 id="netRevenue">صافي المتبقي: 0.00 ج.م</h3></div>
+
+        </div>
+
+      </section>
+
+      <section class="content-card">
+
+        <div class="section-heading">
+
+          <div>
+
+            <h2>التقرير الشهري</h2>
+
+            <p>مراجعة حسابات الشهر</p>
+
+          </div>
+
+          <span class="section-icon">▥</span>
+
+        </div>
+
+        <input id="reportMonth" type="month">
+
+        <button class="primary-button" onclick="renderMonthlyReport()">عرض التقرير</button>
+
+        <div id="monthlyReport">
+
+          <p>اختار الشهر لعرض التقرير</p>
+
+        </div>
+
+      </section>
+
+      <section class="content-card">
+
+        <div class="section-heading">
+
+          <div>
+
+            <h2>إدارة المشروبات</h2>
+
+            <p>إضافة وتعديل أسعار المشروبات</p>
+
+          </div>
+
+          <span class="section-icon">☕</span>
+
+        </div>
+
+        <div class="form-grid">
+
+          <input id="newDrinkName" placeholder="اسم المشروب">
+
+          <input id="newDrinkPrice" type="number" placeholder="السعر">
+
+        </div>
+
+        <button class="primary-button" onclick="addNewDrink()">＋ إضافة مشروب</button>
+
+        <div id="drinkManagement"></div>
+
+      </section>
+
+      <section class="content-card">
+
+        <div class="section-heading">
+
+          <div>
+
+            <h2>المسحوبات اليومية</h2>
+
+            <p>تسجيل المصروفات والسحوبات</p>
+
+          </div>
+
+          <span class="section-icon">↗</span>
+
+        </div>
+
+        <div class="form-grid">
+
+          <input id="withdrawAmount" type="number" placeholder="المبلغ">
+
+          <input id="withdrawReason" placeholder="سبب السحب">
+
+        </div>
+
+        <button class="primary-button" onclick="saveWithdrawal()">تسجيل المسحوب</button>
+
+        <p id="withdrawTotal">إجمالي المسحوبات: 0 جنيه</p>
+
+      </section>
+
+      <section class="content-card">
+
+        <div class="section-heading">
+
+          <div>
+
+            <h2>سجل الجلسات</h2>
+
+            <p>مراجعة الجلسات السابقة</p>
+
+          </div>
+
+          <span class="section-icon">◷</span>
+
+        </div>
+
+        <div id="sessionHistory"></div>
+
+      </section>
 
     </section>
 
-    <section class="card">
+    <footer class="app-footer">
 
-      <h2>المسحوبات اليومية</h2>
+      DARK CAFE © 2026
 
-      <input id="withdrawAmount" type="number" placeholder="المبلغ">
+      <span>نظام إدارة الكافيه</span>
 
-      <input id="withdrawReason" placeholder="سبب السحب">
+    </footer>
 
-      <button onclick="saveWithdrawal()">تسجيل المسحوب</button>
+  </main>
 
-      <p id="withdrawTotal">إجمالي المسحوبات: 0 جنيه</p>
-
-    </section>
-
-    <section class="card">
-
-      <h2>سجل الجلسات</h2>
-
-      <div id="sessionHistory"></div>
-
-    </section>
-
-  </section>
-
-</main>
+</div>
 
 <script src="app.js"></script>
 
@@ -175,6 +447,18 @@ function showPage(pageId) {
   document.getElementById("adminPage").hidden = true;
 
   document.getElementById(pageId).hidden = false;
+
+  document.querySelectorAll(".nav-item").forEach(button => {
+
+    button.classList.remove("active");
+
+  });
+
+  const activeButton = [...document.querySelectorAll(".nav-item")]
+
+    .find(button => button.getAttribute("onclick").includes(pageId));
+
+  if (activeButton) activeButton.classList.add("active");
 
 }
 
