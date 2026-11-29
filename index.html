@@ -41,7 +41,13 @@
     <div class="sidebar-label">القائمة الرئيسية</div>
 
     <nav class="side-nav">
+<button class="nav-item" onclick="showPage('dashboardPage')">
 
+  <span class="nav-icon">⌂</span>
+
+  الرئيسية
+
+</button>
       <button class="nav-item active" onclick="showPage('operationPage')">
 
         <span class="nav-icon">▦</span>
@@ -79,7 +85,69 @@
   </aside>
 
   <main class="main-content">
+<section id="dashboardPage">
 
+  <div class="page-heading">
+
+    <div>
+
+      <h1>الرئيسية</h1>
+
+      <p>نظرة عامة على DARK CAFE</p>
+
+    </div>
+
+    <span class="live-badge">● النظام يعمل</span>
+
+  </div>
+
+  <div class="dashboard-stats">
+
+    <div class="stat-card">
+
+      <div class="stat-icon">▦</div>
+
+      <h3>إجمالي الرومات</h3>
+
+      <strong id="dashDevices">0</strong>
+
+    </div>
+
+    <div class="stat-card">
+
+      <div class="stat-icon">◷</div>
+
+      <h3>الجلسات النشطة</h3>
+
+      <strong id="dashSessions">0</strong>
+
+    </div>
+
+    <div class="stat-card">
+
+      <div class="stat-icon">💰</div>
+
+      <h3>إيرادات اليوم</h3>
+
+      <strong id="dashRevenue">0 ج.م</strong>
+
+    </div>
+
+  </div>
+
+  <div class="content-card">
+
+    <div class="section-heading">
+
+      <h2>مرحباً بك في DARK CAFE</h2>
+
+    </div>
+
+    <p>تابع تشغيل الرومات وإدارة المشروبات والتقارير من القائمة الجانبية.</p>
+
+  </div>
+
+</section>
     <header class="topbar">
 
       <div>
@@ -106,7 +174,7 @@
 
     </header>
 
-    <section id="operationPage">
+    <section id="operationPage" hidden>
 
       <div class="page-heading">
 
@@ -441,6 +509,8 @@
 <script>
 
 function showPage(pageId) {
+
+  document.getElementById("dashboardPage").hidden = true;
 
   document.getElementById("operationPage").hidden = true;
 
