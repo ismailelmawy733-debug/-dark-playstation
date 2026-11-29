@@ -41,6 +41,23 @@
   <section class="card">
     <h2>قائمة المشروبات</h2>
     <div id="drinks"></div>
+    <hr>
+
+<h3>طلب مشروب للزبون</h3>
+
+<select id="drinkSelect">
+
+  <option value="">اختار المشروب</option>
+
+</select>
+
+<input id="drinkQuantity" type="number" min="1" value="1" placeholder="الكمية">
+
+<button onclick="sellDrink()">إضافة للفاتورة</button>
+
+<p id="drinkOrderMessage"></p>
+
+<div id="drinkSales"></div>
   </section>
 
 
