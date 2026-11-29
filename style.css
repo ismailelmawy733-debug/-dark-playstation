@@ -1212,3 +1212,22 @@ button:not(.nav-item):not(.primary-button) {
 .quick-drink-item .minus-button:active {
   transform: scale(.92);
 }
+.device-final-total {
+  margin: 15px 0;
+  padding: 12px;
+  background: #102b22;
+  border: 1px solid #23865a;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.device-final-total strong {
+  color: #8de2b5;
+  font-size: 13px;
+}
+
+.device-final-total h3 {
+  color: #fff;
+  margin-top: 7px;
+  font-size: 22px;
+}
