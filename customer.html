@@ -224,7 +224,7 @@ h2 {
 
 const SUPABASE_URL = "https://uhojhngsvyituodjbdxe.supabase.co";
 
-const SUPABASE_KEY = "الصق_هنا_Publishable_Key_الخاص_بك";
+sb_publishable_p_aUbBqkIk0p68uDC4WiUA_EkF8M48s
 
 const token = new URLSearchParams(location.search).get("token");
 
@@ -233,12 +233,16 @@ let drinks = [];
 let quantities = {};
 
 const headers = {
-
   apikey: SUPABASE_KEY,
-
-  Authorization: "Bearer " + SUPABASE_KEY
-
+  Authorization: "Bearer " + SUPABASE_KEY,
+  "Content-Type": "application/json"
 };
+
+
+
+  
+
+
 
 async function loadDrinks() {
 
