@@ -197,3 +197,6 @@ function render() {
 }
 
 saveData();
+setInterval(() => {
+  render();
+}, 1000);
