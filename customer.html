@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="theme-color" content="#080d18">
+
+<title>DARK CAFE - الطلبات</title>
+
+<style>
+
+* { box-sizing: border-box; }
+
+body {
+
+  margin: 0;
+
+  padding: 20px;
+
+  background: #080d18;
+
+  color: #fff;
+
+  font-family: Arial, sans-serif;
+
+}
+
+.container {
+
+  max-width: 500px;
+
+  margin: auto;
+
+}
+
+.header {
+
+  text-align: center;
+
+  padding: 25px 15px;
+
+  background: #111c30;
+
+  border: 1px solid #263c60;
+
+  border-radius: 18px;
+
+  margin-bottom: 22px;
+
+}
+
+.header h1 {
+
+  color: #39a7ff;
+
+  margin: 0 0 10px;
+
+}
+
+#roomName {
+
+  color: #c5d8f5;
+
+  font-size: 17px;
+
+}
+
+h2 {
+
+  font-size: 20px;
+
+  margin-bottom: 15px;
+
+}
+
+.drink {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 12px;
+
+  background: #111c30;
+
+  border: 1px solid #263c60;
+
+  border-radius: 14px;
+
+  padding: 15px;
+
+  margin-bottom: 12px;
+
+}
+
+.drink-name {
+
+  font-weight: bold;
+
+  margin-bottom: 7px;
+
+}
+
+.drink-price {
+
+  color: #39a7ff;
+
+  font-size: 14px;
+
+}
+
+.controls {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+}
+
+.controls button {
+
+  width: 32px;
+
+  height: 32px;
+
+  border: 0;
+
+  border-radius: 9px;
+
+  background: #1688e8;
+
+  color: white;
+
+  font-size: 20px;
+
+}
+
+.controls span {
+
+  min-width: 18px;
+
+  text-align: center;
+
+}
+
+.send {
+
+  width: 100%;
+
+  padding: 16px;
+
+  border: 0;
+
+  border-radius: 12px;
+
+  background: #1688e8;
+
+  color: white;
+
+  font-size: 18px;
+
+  font-weight: bold;
+
+  margin-top: 15px;
+
+}
+
+.send:disabled {
+
+  opacity: .5;
+
+}
+
+#message {
+
+  text-align: center;
+
+  margin-top: 15px;
+
+  color: #8ecaff;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="header">
+
+    <h1>DARK CAFE</h1>
+
+    <div id="roomName">جاري تحديد الروم...</div>
+
+  </div>
+
+  <h2>قائمة المشروبات</h2>
+
+  <div id="drinksList">جاري تحميل المشروبات...</div>
+
+  <button class="send" id="sendButton" onclick="sendOrder()">
+
+    إرسال الطلب
+
+  </button>
+
+  <div id="message"></div>
+
+</div>
+
+<script>
+
+const SUPABASE_URL = "https://uhojhngsvyituodjbdxe.supabase.co";
+
+const SUPABASE_KEY = "الصق_هنا_Publishable_Key_الخاص_بك";
+
+const token = new URLSearchParams(location.search).get("token");
+
+let drinks = [];
+
+let quantities = {};
+
+const headers = {
+
+  apikey: SUPABASE_KEY,
+
+  Authorization: "Bearer " + SUPABASE_KEY
+
+};
+
+async function loadDrinks() {
+
+  if (!token) {
+
+    document.getElementById("roomName").textContent =
+
+      "رابط الروم غير صحيح";
+
+    document.getElementById("drinksList").textContent = "";
+
+    document.getElementById("sendButton").disabled = true;
+
+    return;
+
+  }
+
+  try {
+
+    const response = await fetch(
+
+      SUPABASE_URL +
+
+      "/rest/v1/drinks?select=id,name,price&available=eq.true&order=id.asc",
+
+      { headers }
+
+    );
+
+    if (!response.ok) throw new Error("فشل تحميل المشروبات");
+
+    drinks = await response.json();
+
+    renderDrinks();
+
+    document.getElementById("roomName").textContent =
+
+      "طلبات المشروبات";
+
+  } catch (error) {
+
+    document.getElementById("drinksList").textContent =
+
+      "حصل خطأ أثناء تحميل القائمة";
+
+  }
+
+}
+
+function renderDrinks() {
+
+  const list = document.getElementById("drinksList");
+
+  list.innerHTML = "";
+
+  drinks.forEach(drink => {
+
+    quantities[drink.id] = quantities[drink.id] || 0;
+
+    const item = document.createElement("div");
+
+    item.className = "drink";
+
+    const info = document.createElement("div");
+
+    const name = document.createElement("div");
+
+    name.className = "drink-name";
+
+    name.textContent = drink.name;
+
+    const price = document.createElement("div");
+
+    price.className = "drink-price";
+
+    price.textContent = Number(drink.price).toFixed(2) + " ج.م";
+
+    info.append(name, price);
+
+    const controls = document.createElement("div");
+
+    controls.className = "controls";
+
+    const minus = document.createElement("button");
+
+    minus.textContent = "−";
+
+    minus.onclick = () => changeQuantity(drink.id, -1);
+
+    const count = document.createElement("span");
+
+    count.id = "quantity-" + drink.id;
+
+    count.textContent = quantities[drink.id];
+
+    const plus = document.createElement("button");
+
+    plus.textContent = "+";
+
+    plus.onclick = () => changeQuantity(drink.id, 1);
+
+    controls.append(minus, count, plus);
+
+    item.append(info, controls);
+
+    list.appendChild(item);
+
+  });
+
+}
+
+function changeQuantity(id, amount) {
+
+  quantities[id] = Math.max(
+
+    0,
+
+    Math.min(20, (quantities[id] || 0) + amount)
+
+  );
+
+  document.getElementById("quantity-" + id).textContent =
+
+    quantities[id];
+
+}
+
+async function sendOrder() {
+
+  const button = document.getElementById("sendButton");
+
+  const message = document.getElementById("message");
+
+  const selected = drinks.filter(
+
+    drink => quantities[drink.id] > 0
+
+  );
+
+  if (!selected.length) {
+
+    message.textContent = "اختار مشروب واحد على الأقل";
+
+    return;
+
+  }
+
+  button.disabled = true;
+
+  message.textContent = "جاري إرسال الطلب...";
+
+  try {
+
+    for (const drink of selected) {
+
+      const response = await fetch(
+
+        SUPABASE_URL + "/rest/v1/rpc/place_drink_order",
+
+        {
+
+          method: "POST",
+
+          headers: {
+
+            ...headers,
+
+            "Content-Type": "application/json"
+
+          },
+
+          body: JSON.stringify({
+
+            p_token: token,
+
+            p_drink_id: drink.id,
+
+            p_quantity: quantities[drink.id]
+
+          })
+
+        }
+
+      );
+
+      if (!response.ok) {
+
+        throw new Error("تعذر إرسال أحد الطلبات");
+
+      }
+
+    }
+
+    quantities = {};
+
+    drinks.forEach(drink => quantities[drink.id] = 0);
+
+    renderDrinks();
+
+    message.textContent = "تم إرسال طلبك بنجاح ❤️";
+
+  } catch (error) {
+
+    message.textContent =
+
+      "حصل خطأ في إرسال الطلب. حاول مرة تانية.";
+
+  }
+
+  button.disabled = false;
+
+}
+
+loadDrinks();
+
+</script>
+
+</body>
+
+</html>
