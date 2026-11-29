@@ -1,79 +1,199 @@
 
-const devices = [
+const STORAGE_KEY = "darkCafeData";
+
+const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+
+let devices = saved?.devices || [
   { id: 1, name: "Device 01", singlePrice: 50, doublePrice: 70 },
   { id: 2, name: "Device 02", singlePrice: 30, doublePrice: 50 },
   { id: 3, name: "Device 03", singlePrice: 30, doublePrice: 50 }
 ];
 
-let sessions = [];
-let withdrawals = [];
-let drinks = [
+let sessions = saved?.sessions || [];
+let withdrawals = saved?.withdrawals || [];
+let drinks = saved?.drinks || [
   { name: "قهوه", price: 20 },
   { name: "نسكافيه كوفى ميكس", price: 20 },
   { name: "شاى", price: 15 }
 ];
 
+function saveData() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify({
+    devices, sessions, withdrawals, drinks
+  }));
+}
+
 function addDevice(name, singlePrice, doublePrice) {
   devices.push({
     id: Date.now(),
     name,
-    singlePrice,
-    doublePrice
+    singlePrice: Number(singlePrice),
+    doublePrice: Number(doublePrice)
   });
+  saveData();
+  render();
+}
+
+function getActiveSession(deviceId) {
+  return sessions.find(s => s.deviceId === deviceId && !s.finishedAt);
 }
 
 function startSession(deviceId, type = "single") {
-  const session = {
+  if (getActiveSession(deviceId)) {
+    alert("الجهاز عليه جلسة شغالة بالفعل");
+    return;
+  }
+
+  const now = Date.now();
+
+  sessions.push({
+    id: Date.now(),
     deviceId,
-    startedAt: Date.now(),
-    periods: [{ type, startedAt: Date.now(), endedAt: null }]
-  };
-  sessions.push(session);
-  return session;
+    startedAt: now,
+    finishedAt: null,
+    periods: [{
+      type,
+      startedAt: now,
+      endedAt: null
+    }]
+  });
+
+  saveData();
+  render();
 }
 
-function switchMode(session, type) {
+function switchMode(sessionId, type) {
+  const session = sessions.find(s => s.id === sessionId);
+  if (!session || session.finishedAt) return;
+
   const current = session.periods[session.periods.length - 1];
-  if (current.endedAt) return;
-  current.endedAt = Date.now();
+  if (current.type === type) return;
+
+  const now = Date.now();
+  current.endedAt = now;
+
   session.periods.push({
     type,
-    startedAt: Date.now(),
+    startedAt: now,
     endedAt: null
   });
-}
 
-function finishSession(session) {
-  const current = session.periods[session.periods.length - 1];
-  if (!current.endedAt) current.endedAt = Date.now();
-  session.finishedAt = Date.now();
-  return calculateSession(session);
+  saveData();
+  render();
 }
 
 function calculateSession(session) {
   const device = devices.find(d => d.id === session.deviceId);
+  if (!device) return 0;
+
   return session.periods.reduce((total, period) => {
     const end = period.endedAt || Date.now();
-    const hours = (end - period.startedAt) / 3600000;
+    const hours = Math.max(0, end - period.startedAt) / 3600000;
     const price = period.type === "single"
       ? device.singlePrice
       : device.doublePrice;
+
     return total + hours * price;
   }, 0);
 }
 
+function finishSession(sessionId) {
+  const session = sessions.find(s => s.id === sessionId);
+  if (!session || session.finishedAt) return;
+
+  const now = Date.now();
+  const current = session.periods[session.periods.length - 1];
+
+  if (!current.endedAt) current.endedAt = now;
+
+  session.finishedAt = now;
+  saveData();
+  render();
+
+  alert("إجمالي الجلسة: " + calculateSession(session).toFixed(2) + " ج.م");
+}
+
 function addWithdrawal(amount, reason) {
   withdrawals.push({
+    id: Date.now(),
     amount: Number(amount),
     reason,
     date: new Date().toISOString()
   });
+
+  saveData();
 }
 
 function getWithdrawalsTotal() {
-  return withdrawals.reduce((sum, item) => sum + item.amount, 0);
+  const today = new Date().toDateString();
+
+  return withdrawals
+    .filter(item => new Date(item.date).toDateString() === today)
+    .reduce((sum, item) => sum + item.amount, 0);
 }
 
 function addDrink(name, price) {
   drinks.push({ name, price: Number(price) });
+  saveData();
+  render();
 }
+
+function render() {
+  const container = document.getElementById("devices");
+  if (!container) return;
+
+  container.innerHTML = devices.map(d => {
+    const session = getActiveSession(d.id);
+
+    if (!session) {
+      return `
+        <div class="device">
+          <h3>${d.name}</h3>
+          <p class="status">متاح</p>
+          <p>فردي: ${d.singlePrice} ج.م / ساعة</p>
+          <p>زوجي: ${d.doublePrice} ج.م / ساعة</p>
+          <button onclick="startSession(${d.id}, 'single')">بدء فردي</button>
+          <button onclick="startSession(${d.id}, 'double')">بدء زوجي</button>
+        </div>
+      `;
+    }
+
+    const current = session.periods[session.periods.length - 1];
+    const amount = calculateSession(session).toFixed(2);
+    const elapsed = Math.floor((Date.now() - current.startedAt) / 1000);
+    const time = [
+      Math.floor(elapsed / 3600),
+      Math.floor((elapsed % 3600) / 60),
+      elapsed % 60
+    ].map(n => String(n).padStart(2, "0")).join(":");
+
+    return `
+      <div class="device">
+        <h3>${d.name}</h3>
+        <p class="status">قيد التشغيل</p>
+        <p>النوع الحالي: ${current.type === "single" ? "فردي" : "زوجي"}</p>
+        <p>الوقت الحالي: ${time}</p>
+        <p class="price">الإجمالي: ${amount} ج.م</p>
+        <button onclick="switchMode(${session.id}, '${current.type === "single" ? "double" : "single"}')">
+          التحويل إلى ${current.type === "single" ? "زوجي" : "فردي"}
+        </button>
+        <button onclick="finishSession(${session.id})">إنهاء الجلسة</button>
+      </div>
+    `;
+  }).join("");
+
+  const drinksContainer = document.getElementById("drinks");
+  if (drinksContainer) {
+    drinksContainer.innerHTML = drinks.map(d =>
+      `<p>${d.name} — ${d.price.toFixed(2)} ج.م</p>`
+    ).join("");
+  }
+
+  const withdrawalElement = document.getElementById("withdrawTotal");
+  if (withdrawalElement) {
+    withdrawalElement.textContent =
+      "إجمالي المسحوبات اليوم: " + getWithdrawalsTotal().toFixed(2) + " جنيه";
+  }
+}
+
+saveData();
