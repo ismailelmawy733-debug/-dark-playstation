@@ -319,3 +319,166 @@ render = function() {
   previousRenderWithReports();
   renderReports();
 };
+// سجل مبيعات المشروبات
+let drinkSales = saved?.drinkSales || [];
+
+// حفظ البيانات مع مبيعات المشروبات
+function saveData() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify({
+    devices,
+    sessions,
+    withdrawals,
+    drinks,
+    drinkSales
+  }));
+}
+
+// تسجيل طلب مشروب
+function sellDrink() {
+  const select = document.getElementById("drinkSelect");
+  const quantityInput = document.getElementById("drinkQuantity");
+  const message = document.getElementById("drinkOrderMessage");
+
+  const index = Number(select.value);
+  const quantity = Number(quantityInput.value);
+
+  if (select.value === "" || !drinks[index] || quantity < 1 || !Number.isInteger(quantity)) {
+    alert("اختار مشروب وحدد كمية صحيحة");
+    return;
+  }
+
+  const drink = drinks[index];
+
+  drinkSales.push({
+    id: Date.now(),
+    name: drink.name,
+    quantity,
+    unitPrice: Number(drink.price),
+    total: Number(drink.price) * quantity,
+    date: new Date().toISOString()
+  });
+
+  saveData();
+  render();
+
+  message.textContent = "تم إضافة الطلب للفاتورة بنجاح";
+  quantityInput.value = 1;
+}
+
+// عرض قائمة المشروبات وسجل المبيعات
+function renderDrinkOrders() {
+  const select = document.getElementById("drinkSelect");
+
+  if (select) {
+    const currentValue = select.value;
+
+    select.innerHTML =
+      '<option value="">اختار المشروب</option>' +
+      drinks.map((drink, index) =>
+        `<option value="${index}">${drink.name} - ${Number(drink.price).toFixed(2)} ج.م</option>`
+      ).join("");
+
+    if (currentValue !== "" && drinks[currentValue]) {
+      select.value = currentValue;
+    }
+  }
+
+  const container = document.getElementById("drinkSales");
+
+  if (!container) return;
+
+  const today = new Date().toDateString();
+
+  const todaySales = drinkSales.filter(sale =>
+    new Date(sale.date).toDateString() === today
+  );
+
+  if (todaySales.length === 0) {
+    container.innerHTML = "<p>لا توجد طلبات مشروبات اليوم</p>";
+    return;
+  }
+
+  container.innerHTML = todaySales.slice().reverse().map(sale => `
+    <div class="device">
+      <p>${sale.name}</p>
+      <p>الكمية: ${sale.quantity}</p>
+      <p>سعر الوحدة: ${sale.unitPrice.toFixed(2)} ج.م</p>
+      <p class="price">الإجمالي: ${sale.total.toFixed(2)} ج.م</p>
+      <p>الوقت: ${new Date(sale.date).toLocaleTimeString("ar-EG")}</p>
+    </div>
+  `).join("");
+}
+
+// تحديث التقارير لتشمل مبيعات المشروبات
+function renderReports() {
+  const today = new Date().toDateString();
+
+  let singleRevenue = 0;
+  let doubleRevenue = 0;
+
+  sessions
+    .filter(session =>
+      session.finishedAt &&
+      new Date(session.finishedAt).toDateString() === today
+    )
+    .forEach(session => {
+      const device = devices.find(d => d.id === session.deviceId);
+      if (!device) return;
+
+      session.periods.forEach(period => {
+        const end = period.endedAt || session.finishedAt;
+        const hours = Math.max(0, end - period.startedAt) / 3600000;
+
+        const price = period.type === "single"
+          ? device.singlePrice
+          : device.doublePrice;
+
+        if (period.type === "single") {
+          singleRevenue += hours * price;
+        } else {
+          doubleRevenue += hours * price;
+        }
+      });
+    });
+
+  const drinkRevenue = drinkSales
+    .filter(sale => new Date(sale.date).toDateString() === today)
+    .reduce((sum, sale) => sum + Number(sale.total), 0);
+
+  const withdrawalsToday = withdrawals
+    .filter(item => new Date(item.date).toDateString() === today)
+    .reduce((sum, item) => sum + Number(item.amount), 0);
+
+  const totalRevenue = singleRevenue + doubleRevenue + drinkRevenue;
+  const netRevenue = totalRevenue - withdrawalsToday;
+
+  document.getElementById("singleRevenue").textContent =
+    "إيراد الفردي: " + singleRevenue.toFixed(2) + " ج.م";
+
+  document.getElementById("doubleRevenue").textContent =
+    "إيراد الزوجي: " + doubleRevenue.toFixed(2) + " ج.م";
+
+  document.getElementById("drinkRevenue").textContent =
+    "إيراد المشروبات: " + drinkRevenue.toFixed(2) + " ج.م";
+
+  document.getElementById("totalRevenue").textContent =
+    "إجمالي الإيرادات: " + totalRevenue.toFixed(2) + " ج.م";
+
+  document.getElementById("reportWithdrawals").textContent =
+    "المسحوبات: " + withdrawalsToday.toFixed(2) + " ج.م";
+
+  document.getElementById("netRevenue").textContent =
+    "صافي المتبقي: " + netRevenue.toFixed(2) + " ج.م";
+}
+
+// تحديث العرض مع كل تحديث للصفحة
+const previousRenderWithDrinks = render;
+
+render = function() {
+  previousRenderWithDrinks();
+  renderDrinkOrders();
+  renderReports();
+};
+
+saveData();
+render();
