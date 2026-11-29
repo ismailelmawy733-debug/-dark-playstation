@@ -16,7 +16,7 @@ let drinks = saved?.drinks || [
   { name: "نسكافيه كوفى ميكس", price: 20 },
   { name: "شاى", price: 15 }
 ];
-
+let drinkSales = saved?.drinkSales || [];
 function saveData() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify({
     devices, sessions, withdrawals, drinks
@@ -320,7 +320,7 @@ render = function() {
   renderReports();
 };
 // سجل مبيعات المشروبات
-let drinkSales = saved?.drinkSales || [];
+
 
 // حفظ البيانات مع مبيعات المشروبات
 function saveData() {
