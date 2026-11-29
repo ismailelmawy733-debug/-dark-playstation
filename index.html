@@ -1,136 +1,185 @@
-
 <!DOCTYPE html>
+
 <html lang="ar" dir="rtl">
+
 <head>
+
   <meta charset="UTF-8">
+
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <meta name="theme-color" content="#101114">
+
   <title>DARK CAFE</title>
+
   <link rel="stylesheet" href="style.css">
+
 </head>
+
 <body>
 
 <header>
+
   <h1>DARK CAFE</h1>
-  <p>نظام إدارة المقهى</p>
+
+  <p>نظام إدارة الكافيه</p>
+
 </header>
 
-<main id="app">
+<nav class="card">
 
-  <section class="card">
-    <h2>أجهزة المقهى</h2>
-    <div id="devices" class="grid"></div>
+  <button onclick="showPage('operationPage')">التشغيل</button>
+
+  <button onclick="showPage('adminPage')">صفحة الإدارة</button>
+
+</nav>
+
+<main>
+
+  <section id="operationPage">
+
+    <section class="card">
+
+      <h2>أجهزة ورومات الكافيه</h2>
+
+      <div id="devices" class="grid"></div>
+
+    </section>
+
+    <section class="card">
+
+      <h2>إضافة جهاز جديد</h2>
+
+      <input id="deviceName" placeholder="اسم الجهاز">
+
+      <input id="singlePrice" type="number" placeholder="سعر الفردي للساعة">
+
+      <input id="doublePrice" type="number" placeholder="سعر الزوجي للساعة">
+
+      <button onclick="addNewDevice()">إضافة الجهاز</button>
+
+    </section>
+
+    <section class="card">
+
+      <h2>طلبات الصالة</h2>
+
+      <p>طلبات المشروبات للزبائن خارج الرومات</p>
+
+      <select id="loungeDrinkSelect">
+
+        <option value="">اختار المشروب</option>
+
+      </select>
+
+      <input id="loungeDrinkQuantity" type="number" min="1" value="1" placeholder="الكمية">
+
+      <button onclick="sellLoungeDrink()">تسجيل طلب الصالة</button>
+
+      <div id="loungeSales"></div>
+
+    </section>
+
   </section>
 
-  <section class="card">
-    <h2>إضافة جهاز جديد</h2>
-    <input id="deviceName" placeholder="اسم الجهاز">
-    <input id="singlePrice" type="number" placeholder="سعر الفردي">
-    <input id="doublePrice" type="number" placeholder="سعر الزوجي">
-    <button onclick="addNewDevice()">إضافة الجهاز</button>
+  <section id="adminPage" hidden>
+
+    <section class="card">
+
+      <h2>صفحة الإدارة</h2>
+
+      <h3>التقرير اليومي</h3>
+
+      <p id="singleRevenue">إيراد الفردي: 0.00 ج.م</p>
+
+      <p id="doubleRevenue">إيراد الزوجي: 0.00 ج.م</p>
+
+      <p id="roomDrinkRevenue">مشروبات الرومات: 0.00 ج.م</p>
+
+      <p id="loungeRevenue">مشروبات الصالة: 0.00 ج.م</p>
+
+      <p id="drinkRevenue">إجمالي المشروبات: 0.00 ج.م</p>
+
+      <p id="totalRevenue">إجمالي الإيرادات: 0.00 ج.م</p>
+
+      <p id="reportWithdrawals">المسحوبات: 0.00 ج.م</p>
+
+      <h3 id="netRevenue">صافي المتبقي: 0.00 ج.م</h3>
+
+    </section>
+
+    <section class="card">
+
+      <h2>التقرير الشهري</h2>
+
+      <input id="reportMonth" type="month">
+
+      <button onclick="renderMonthlyReport()">عرض التقرير</button>
+
+      <div id="monthlyReport">
+
+        <p>اختار الشهر لعرض التقرير</p>
+
+      </div>
+
+    </section>
+
+    <section class="card">
+
+      <h2>إدارة المشروبات</h2>
+
+      <input id="newDrinkName" placeholder="اسم المشروب">
+
+      <input id="newDrinkPrice" type="number" placeholder="السعر">
+
+      <button onclick="addNewDrink()">إضافة مشروب</button>
+
+      <div id="drinkManagement"></div>
+
+    </section>
+
+    <section class="card">
+
+      <h2>المسحوبات اليومية</h2>
+
+      <input id="withdrawAmount" type="number" placeholder="المبلغ">
+
+      <input id="withdrawReason" placeholder="سبب السحب">
+
+      <button onclick="saveWithdrawal()">تسجيل المسحوب</button>
+
+      <p id="withdrawTotal">إجمالي المسحوبات: 0 جنيه</p>
+
+    </section>
+
+    <section class="card">
+
+      <h2>سجل الجلسات</h2>
+
+      <div id="sessionHistory"></div>
+
+    </section>
+
   </section>
 
-  <section class="card">
-    <h2>المسحوبات اليومية</h2>
-    <input id="withdrawAmount" type="number" placeholder="المبلغ">
-    <input id="withdrawReason" placeholder="سبب السحب">
-    <button onclick="saveWithdrawal()">تسجيل المسحوب</button>
-    <p id="withdrawTotal">إجمالي المسحوبات: 0 جنيه</p>
-  </section>
-
-  <section class="card">
-    <h2>قائمة المشروبات</h2>
-    <div id="drinks"></div>
-    <hr>
-
-<h3>طلب مشروب للزبون</h3>
-
-<select id="drinkSelect">
-
-  <option value="">اختار المشروب</option>
-
-</select>
-
-<input id="drinkQuantity" type="number" min="1" value="1" placeholder="الكمية">
-
-<button onclick="sellDrink()">إضافة للفاتورة</button>
-
-<p id="drinkOrderMessage"></p>
-
-<div id="drinkSales"></div>
-  </section>
-
-
-<section class="card">
-
-  <h2>سجل الجلسات السابقة</h2>
-
-  <div id="sessionHistory">
-
-    <p>لا توجد جلسات سابقة حتى الآن</p>
-
-  </div>
-
-</section>
-
-
-<section class="card">
-
-  <h2>التقارير المالية</h2>
-
-  <p id="singleRevenue">إيراد الفردي: 0.00 ج.م</p>
-
-  <p id="doubleRevenue">إيراد الزوجي: 0.00 ج.م</p>
-
-  <p id="drinkRevenue">إيراد المشروبات: 0.00 ج.م</p>
-
-  <p id="totalRevenue">إجمالي الإيرادات: 0.00 ج.م</p>
-
-  <p id="reportWithdrawals">المسحوبات: 0.00 ج.م</p>
-
-  <h3 id="netRevenue">صافي المتبقي: 0.00 ج.م</h3>
-
-</section>
 </main>
 
 <script src="app.js"></script>
 
 <script>
-function addNewDevice() {
-  const name = document.getElementById("deviceName").value.trim();
-  const single = Number(document.getElementById("singlePrice").value);
-  const double = Number(document.getElementById("doublePrice").value);
 
-  if (!name || single <= 0 || double <= 0) {
-    alert("أدخل البيانات بشكل صحيح");
-    return;
-  }
+function showPage(pageId) {
 
-  addDevice(name, single, double);
+  document.getElementById("operationPage").hidden = true;
 
-  document.getElementById("deviceName").value = "";
-  document.getElementById("singlePrice").value = "";
-  document.getElementById("doublePrice").value = "";
+  document.getElementById("adminPage").hidden = true;
+
+  document.getElementById(pageId).hidden = false;
+
 }
 
-function saveWithdrawal() {
-  const amount = Number(document.getElementById("withdrawAmount").value);
-  const reason = document.getElementById("withdrawReason").value.trim();
-
-  if (amount <= 0) {
-    alert("أدخل مبلغ صحيح");
-    return;
-  }
-
-  addWithdrawal(amount, reason);
-
-  document.getElementById("withdrawAmount").value = "";
-  document.getElementById("withdrawReason").value = "";
-  render();
-}
-
-render();
 </script>
 
 </body>
+
 </html>
