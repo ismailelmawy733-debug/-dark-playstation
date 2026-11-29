@@ -602,6 +602,7 @@ function renderMonthlyReport() {
 // عرض الأجهزة
 // =====================================
 
+
 function renderDevices() {
   const container = document.getElementById("devices");
   if (!container) return;
@@ -611,14 +612,31 @@ function renderDevices() {
 
     if (!session) {
       return `
-        <div class="device">
-          <h3>${escapeHTML(device.name)}</h3>
-          <p class="status">متاح</p>
-          <p>فردي: ${device.singlePrice} ج.م / ساعة</p>
-          <p>زوجي: ${device.doublePrice} ج.م / ساعة</p>
-          <button onclick="startSession(${device.id}, 'single')">بدء فردي</button>
-          <button onclick="startSession(${device.id}, 'double')">بدء زوجي</button>
-          <button onclick="addRoomDrink(${device.id})">إضافة مشروب</button>
+        <div class="device device-available">
+          <div class="device-top">
+            <div>
+              <small>PLAYSTATION ROOM</small>
+              <h3>${escapeHTML(device.name)}</h3>
+            </div>
+            <span class="device-status available">● متاح</span>
+          </div>
+
+          <div class="device-prices">
+            <div>
+              <small>سعر الفردي</small>
+              <strong>${device.singlePrice} ج.م</strong>
+            </div>
+            <div>
+              <small>سعر الزوجي</small>
+              <strong>${device.doublePrice} ج.م</strong>
+            </div>
+          </div>
+
+          <div class="device-actions">
+            <button onclick="startSession(${device.id}, 'single')">بدء فردي</button>
+            <button onclick="startSession(${device.id}, 'double')">بدء زوجي</button>
+            <button onclick="addRoomDrink(${device.id})">＋ مشروب</button>
+          </div>
         </div>
       `;
     }
@@ -638,26 +656,59 @@ function renderDevices() {
     const gameTotal = calculateSessionGame(session);
     const drinkTotal = getRoomDrinkTotal(session.id);
     const total = gameTotal + drinkTotal;
-const drinkDetails = drinkSales
-  .filter(sale => sale.sessionId === session.id)
-  .map(sale =>
-    `<p>${escapeHTML(sale.name)} × ${sale.quantity} = ${Number(sale.total).toFixed(2)} جنيه</p>`
-  ).join("");
+
+    const drinkDetails = drinkSales
+      .filter(sale => sale.sessionId === session.id)
+      .map(sale =>
+        `<p>${escapeHTML(sale.name)} × ${sale.quantity} = ${Number(sale.total).toFixed(2)} جنيه</p>`
+      ).join("");
+
     return `
-      <div class="device">
-        <h3>${escapeHTML(device.name)}</h3>
-        <p class="status">قيد التشغيل</p>
-        <p>النوع الحالي: ${current.type === "single" ? "فردي" : "زوجي"}</p>
-        <p>الوقت الحالي: ${time}</p>
-        <p>حساب اللعب: ${gameTotal.toFixed(2)} ج.م</p>
-        <p>المشروبات: ${drinkTotal.toFixed(2)} ج.م</p>
-        ${drinkDetails}
-        <p class="price">الإجمالي: ${total.toFixed(2)} ج.م</p>
-        <button onclick="switchMode(${session.id}, '${current.type === "single" ? "double" : "single"}')">
-          التحويل إلى ${current.type === "single" ? "زوجي" : "فردي"}
-        </button>
-        <button onclick="addRoomDrink(${device.id})">إضافة مشروب</button>
-        <button onclick="finishSession(${session.id})">إنهاء الجلسة</button>
+      <div class="device device-busy">
+        <div class="device-top">
+          <div>
+            <small>PLAYSTATION ROOM</small>
+            <h3>${escapeHTML(device.name)}</h3>
+          </div>
+          <span class="device-status busy">● مشغول</span>
+        </div>
+
+        <div class="device-timer">
+          <small>مدة الجلسة</small>
+          <strong>${time}</strong>
+        </div>
+
+        <div class="device-info">
+          <p>النوع الحالي</p>
+          <strong>${current.type === "single" ? "فردي" : "زوجي"}</strong>
+        </div>
+
+        <div class="device-info">
+          <p>حساب اللعب</p>
+          <strong>${gameTotal.toFixed(2)} ج.م</strong>
+        </div>
+
+        <div class="device-info">
+          <p>المشروبات</p>
+          <strong>${drinkTotal.toFixed(2)} ج.م</strong>
+        </div>
+
+        <div class="device-drinks">
+          ${drinkDetails || "<p>لا توجد مشروبات مضافة</p>"}
+        </div>
+
+        <div class="device-total">
+          <small>إجمالي الفاتورة</small>
+          <strong>${total.toFixed(2)} ج.م</strong>
+        </div>
+
+        <div class="device-actions">
+          <button onclick="switchMode(${session.id}, '${current.type === "single" ? "double" : "single"}')">
+            تحويل إلى ${current.type === "single" ? "زوجي" : "فردي"}
+          </button>
+          <button onclick="addRoomDrink(${device.id})">＋ مشروب</button>
+          <button onclick="finishSession(${session.id})">إنهاء الجلسة</button>
+        </div>
       </div>
     `;
   }).join("");
