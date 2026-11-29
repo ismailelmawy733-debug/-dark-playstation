@@ -638,7 +638,11 @@ function renderDevices() {
     const gameTotal = calculateSessionGame(session);
     const drinkTotal = getRoomDrinkTotal(session.id);
     const total = gameTotal + drinkTotal;
-
+const drinkDetails = drinkSales
+  .filter(sale => sale.sessionId === session.id)
+  .map(sale =>
+    `<p>${escapeHTML(sale.name)} × ${sale.quantity} = ${Number(sale.total).toFixed(2)} جنيه</p>`
+  ).join("");
     return `
       <div class="device">
         <h3>${escapeHTML(device.name)}</h3>
@@ -647,6 +651,7 @@ function renderDevices() {
         <p>الوقت الحالي: ${time}</p>
         <p>حساب اللعب: ${gameTotal.toFixed(2)} ج.م</p>
         <p>المشروبات: ${drinkTotal.toFixed(2)} ج.م</p>
+        ${drinkDetails}
         <p class="price">الإجمالي: ${total.toFixed(2)} ج.م</p>
         <button onclick="switchMode(${session.id}, '${current.type === "single" ? "double" : "single"}')">
           التحويل إلى ${current.type === "single" ? "زوجي" : "فردي"}
