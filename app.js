@@ -210,7 +210,7 @@ function finishSession(sessionId) {
   session.finishedAt = now;
 
   const total = calculateSession(session);
-
+session.finalTotal = total;
   saveData();
   render();
 
