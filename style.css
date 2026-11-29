@@ -919,5 +919,149 @@ button:not(.nav-item):not(.primary-button) {
   }
 }
 
+/* DARK CAFE - HOME DASHBOARD */
+
+#dashboardPage {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding-bottom: 25px;
+}
+
+#dashboardPage h1,
+#dashboardPage h2 {
+  color: #fff;
+}
+
+#dashboardPage h1 {
+  font-size: 27px;
+  margin-bottom: 5px;
+}
+
+#dashboardPage .content-card {
+  background: linear-gradient(145deg, #111e32, #080f1c);
+  border: 1px solid #263d5c;
+  border-radius: 20px;
+  padding: 22px;
+  box-shadow: 0 10px 28px rgba(0,0,0,.22);
+}
+
+#dashboardPage .section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #26364d;
+}
+
+#dashboardPage .section-heading h2 {
+  font-size: 19px;
+  margin-bottom: 6px;
+}
+
+#dashboardPage .section-heading p {
+  color: #8195b2;
+  font-size: 12px;
+}
+
+#dashboardPage .section-icon {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: rgba(22,140,255,.13);
+  color: #42aaff;
+  font-size: 21px;
+}
+
+/* HOME STATISTICS */
+
+#dashboardPage .dashboard-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+}
+
+#dashboardPage .stat-card {
+  background: linear-gradient(145deg, #142944, #091525);
+  border: 1px solid #294667;
+  border-radius: 18px;
+  padding: 20px;
+  min-width: 0;
+  position: relative;
+  overflow: hidden;
+  transition: .25s ease;
+}
+
+#dashboardPage .stat-card:hover {
+  transform: translateY(-4px);
+  border-color: #168cff;
+}
+
+#dashboardPage .stat-card h3 {
+  color: #91a6c2;
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 13px;
+}
+
+#dashboardPage .stat-card strong,
+#dashboardPage .stat-card .stat-value {
+  color: #fff;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+/* KPI CARDS - SUPPORT DIFFERENT EXISTING CLASS NAMES */
+
+#dashboardPage [id^="dash"] {
+  color: #45adff;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+#dashboardPage #dashboardActivity .report-item {
+  background: rgba(255,255,255,.035);
+  border: 1px solid rgba(255,255,255,.06);
+  border-radius: 13px;
+  padding: 14px;
+  margin: 10px 0;
+}
+
+#dashboardPage #dashboardActivity p {
+  color: #e5efff;
+}
+
+#dashboardPage #dashboardActivity small {
+  display: block;
+  color: #8295b1;
+  margin-top: 7px;
+}
+
+#dashboardPage .content-card > p {
+  color: #9aacc5;
+  line-height: 1.8;
+}
+
+@media (max-width: 700px) {
+  #dashboardPage .dashboard-stats {
+    grid-template-columns: 1fr;
+  }
+
+  #dashboardPage .content-card {
+    padding: 16px;
+  }
+
+  #dashboardPage h1 {
+    font-size: 23px;
+  }
+
+  #dashboardPage .stat-card {
+    padding: 17px;
+  }
+}
 
 
